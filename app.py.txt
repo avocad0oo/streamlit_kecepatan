@@ -1,0 +1,38 @@
+import streamlit as st
+
+def hitung_kecepatan(jarak_km, waktu_jam):
+    """Menghitung kecepatan rata-rata (km/jam)."""
+    # Menambahkan pengecekan untuk menghindari pembagian dengan nol
+    if waktu_jam == 0:
+        return 0  # Atau bisa juga menghasilkan pesan error
+    
+    kecepatan = jarak_km / waktu_jam
+    return kecepatan
+
+# --- Tampilan Aplikasi Streamlit ---
+
+st.title("🧮 Kalkulator Kecepatan Rata-Rata")
+st.markdown("Masukkan jarak dan waktu tempuh untuk menghitung kecepatan rata-rata.")
+
+# Input menggunakan elemen Streamlit
+# st.number_input digunakan untuk input numerik
+jarak = st.number_input("Masukkan jarak yang ditempuh (km):", min_value=0.0, step=0.1)
+waktu = st.number_input("Masukkan waktu tempuh (jam):", min_value=0.0, step=0.01)
+
+# Tombol untuk memicu perhitungan
+if st.button("Hitung Kecepatan"):
+    if waktu == 0 and jarak > 0:
+        st.error("Waktu tidak boleh nol jika jarak ditempuh.")
+    elif jarak < 0 or waktu < 0:
+        st.error("Jarak dan Waktu tidak boleh bernilai negatif.")
+    else:
+        # Panggil fungsi
+        hasil_kecepatan = hitung_kecepatan(jarak, waktu)
+        
+        # Output menggunakan elemen Streamlit
+        st.success(f"### Hasil Perhitungan")
+        st.metric(
+            label="Kecepatan Rata-Rata", 
+            value=f"{hasil_kecepatan:.2f} km/jam"
+        )
+        st.balloons() # Efek visual saat berhasil dihitung
